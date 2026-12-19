@@ -64,85 +64,41 @@ st.markdown(
     <style>
     #MainMenu, footer, header { visibility: hidden; }
 
-    .stApp {
-        background: #0b0d14;
-        color: #f5f6fb;
-    }
-
-    .block-container {
-        max-width: 1000px;
-        padding-top: 2.2rem;
-        padding-bottom: 2rem;
-    }
-
-    .brand {
-        color: #ffffff;
-        font-size: 40px;
-        font-weight: 850;
-        letter-spacing: 8px;
-        line-height: 1.2;
-    }
-
-    .subtitle {
-        color: #85899a;
-        font-size: 11px;
-        letter-spacing: 2.5px;
-        margin-top: 8px;
-    }
-
+    .stApp { background: #090a0c; color: #f3f3f1; }
+    .block-container { max-width: 1480px; padding: 2.4rem 3rem 2.5rem; }
+    .brand { color: #f7f7f5; font-size: 46px; font-weight: 800; letter-spacing: 10px; line-height: 1.1; }
+    .subtitle { color: #858585; font-size: 10px; letter-spacing: 3px; margin-top: 10px; }
     .identity {
-        background: #171c29;
-        border: 1px solid #30374a;
-        border-radius: 11px;
-        padding: 14px;
-        color: #b7a5ff;
-        font-size: 14px;
-        margin-top: 8px;
+        background: linear-gradient(145deg, #17191c, #101113);
+        border: 1px solid #303236; border-radius: 16px; padding: 22px;
+        color: #f1f1ef; font-size: 15px; margin: 10px 0 18px; min-height: 82px;
     }
-
-    div[data-testid="stForm"] {
-        background: #0e111a;
-        border: 1px solid #30374a;
-        border-radius: 13px;
-        padding: 16px;
+    .section-label { color: #858585; font-size: 10px; font-weight: 700; letter-spacing: 2px; margin: 8px 0 10px; }
+    .privacy-note {
+        background: #121416; border: 1px solid #292c30; border-radius: 14px;
+        padding: 17px 18px; color: #a8aaad; font-size: 12px; line-height: 1.65; margin: 18px 0;
     }
-
+    .privacy-note strong { display: block; color: #eeeeec; font-size: 13px; margin-bottom: 5px; }
+    div[data-testid="stForm"] { background: #111315; border: 1px solid #303236; border-radius: 16px; padding: 18px; }
     div[data-testid="stTextInput"] input {
-        background: #171c29;
-        color: #ffffff;
-        border: 1px solid #3a4053;
-        border-radius: 11px;
-        min-height: 46px;
+        background: #191b1e; color: #f5f5f3; border: 1px solid #383b40;
+        border-radius: 10px; min-height: 50px;
     }
-
     div[data-testid="stFormSubmitButton"] button {
-        background: #292536;
-        color: white;
-        border: 1px solid #49435c;
-        border-radius: 10px;
-        min-height: 46px;
-        font-weight: 600;
+        background: #f0f0ee; color: #101112; border: 1px solid #f0f0ee;
+        border-radius: 10px; min-height: 49px; font-weight: 700;
     }
-
-    div[data-testid="stFormSubmitButton"] button:hover {
-        background: #39334b;
-        border-color: #b7a5ff;
-        color: white;
+    div[data-testid="stFormSubmitButton"] button:hover { background: #d9d9d6; border-color: #d9d9d6; color: #101112; }
+    div[data-testid="stMarkdown"] h2, div[data-testid="stMarkdown"] h3 { color: #f1f1ef; letter-spacing: -0.5px; }
+    .stAlert { border-radius: 10px; }
+    @media (max-width: 900px) {
+        .block-container { padding: 1.5rem 1.1rem 2rem; }
+        .brand { font-size: 36px; letter-spacing: 7px; }
     }
-
-    .stAlert {
-        border-radius: 10px;
-    }
-
-    @media (max-width: 700px) {
-        .brand {
-            font-size: 32px;
-            letter-spacing: 6px;
-        }
-        .block-container {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
+    @media (max-width: 600px) {
+        .brand { font-size: 31px; letter-spacing: 6px; }
+        .subtitle { font-size: 9px; letter-spacing: 2px; }
+        div[data-testid="stForm"] { padding: 13px; }
     }
     </style>
     """,
@@ -160,51 +116,46 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.write("")
-st.markdown("### Global Chat")
+left_panel, right_panel = st.columns([0.82, 1.7], gap="large")
 
-st.markdown(
-    f'<div class="identity">Your identity: '
-    f'{html.escape(anonymous_id)}</div>',
-    unsafe_allow_html=True
-)
-
-st.write("")
-
-# =========================================================
-# 6. SEND MESSAGE
-# =========================================================
-with st.form("noface_message_form", clear_on_submit=True):
-    message = st.text_input(
-        "Message",
-        placeholder="Type your message here...",
-        max_chars=500,
-        label_visibility="collapsed"
+with left_panel:
+    st.markdown('<div class="section-label">YOUR IDENTITY</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="identity">{html.escape(anonymous_id)}'
+        f'<br><span style="color:#8b8d90;font-size:12px;">Anonymous · Your identity stays private</span></div>',
+        unsafe_allow_html=True
+    )
+    st.markdown('<div class="section-label">SEND A MESSAGE</div>', unsafe_allow_html=True)
+    st.markdown(
+        '<div class="privacy-note"><strong>Location &amp; Privacy</strong>'
+        'NOFACE may request your device location for safety. Coordinates are shared '
+        'only if you grant browser permission. You can deny permission and continue using chat.</div>',
+        unsafe_allow_html=True
     )
 
-    send = st.form_submit_button(
-        "Send Message",
-        use_container_width=True
-    )
-
-    if send:
-        clean_message = message.strip()
-
-        if not clean_message:
-            st.warning("Please enter a message.")
-        else:
-            try:
-                supabase.table("messages").insert(
-                    {
-                        "sender_id": anonymous_id,
-                        "message": clean_message
-                    }
-                ).execute()
-
-                st.rerun()
-
-            except Exception as exc:
-                st.error(f"Message could not be sent: {exc}")
+    # =====================================================
+    # 6. SEND MESSAGE
+    # =====================================================
+    with st.form("noface_message_form", clear_on_submit=True):
+        message = st.text_input(
+            "Message",
+            placeholder="Type your message here...",
+            max_chars=500,
+            label_visibility="collapsed"
+        )
+        send = st.form_submit_button("Send Message", use_container_width=True)
+        if send:
+            clean_message = message.strip()
+            if not clean_message:
+                st.warning("Please enter a message.")
+            else:
+                try:
+                    supabase.table("messages").insert(
+                        {"sender_id": anonymous_id, "message": clean_message}
+                    ).execute()
+                    st.rerun()
+                except Exception as exc:
+                    st.error(f"Message could not be sent: {exc}")
 
 # =========================================================
 # 7. REAL-TIME CHAT COMPONENT
@@ -223,13 +174,7 @@ realtime_html = r"""
             box-sizing: border-box;
         }
 
-        body {
-            margin: 0;
-            padding: 0;
-            background: #0b0d14;
-            color: #ffffff;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+        body { margin: 0; padding: 0; background: #090a0c; color: #f2f2f0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
 
         #topbar {
             display: flex;
@@ -266,15 +211,7 @@ realtime_html = r"""
             font-size: 13px;
         }
 
-        #messages {
-            height: 520px;
-            overflow-y: auto;
-            padding: 9px;
-            background: #141824;
-            border: 1px solid #252b3b;
-            border-radius: 16px;
-            scroll-behavior: smooth;
-        }
+        #messages { height: 620px; overflow-y: auto; padding: 16px; background: #111315; border: 1px solid #2b2e32; border-radius: 17px; scroll-behavior: smooth; }
 
         #messages::-webkit-scrollbar {
             width: 8px;
@@ -289,34 +226,11 @@ realtime_html = r"""
             border-radius: 10px;
         }
 
-        .message {
-            background: #1b2232;
-            border: 1px solid #30374a;
-            border-radius: 12px;
-            padding: 14px;
-            margin-bottom: 11px;
-            overflow-wrap: anywhere;
-        }
-
-        .sender {
-            color: #b7a5ff;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .content {
-            color: #ffffff;
-            font-size: 15px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-        }
-
-        .timestamp {
-            color: #8190aa;
-            font-size: 10px;
-            margin-top: 10px;
-        }
+        .message { background: #191b1e; border: 1px solid #303337; border-radius: 13px; padding: 17px 18px; margin-bottom: 11px; overflow-wrap: anywhere; transition: background .18s ease, border-color .18s ease; }
+        .message:hover { background: #1d1f22; border-color: #45494e; }
+        .sender { color: #f0f0ee; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
+        .content { color: #e1e1df; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
+        .timestamp { color: #85898e; font-size: 10px; margin-top: 10px; }
 
         .empty {
             text-align: center;
@@ -590,11 +504,10 @@ realtime_html = (
     .replace("__SESSION_JOINED_AT__", json.dumps(chat_joined_at))
 )
 
-components.html(
-    realtime_html,
-    height=700,
-    scrolling=True
-)
+with right_panel:
+    st.markdown("### Global Chat")
+    st.caption("A quiet space to speak freely.")
+    components.html(realtime_html, height=760, scrolling=True)
 
 # =========================================================
 # 8. FOOTER
