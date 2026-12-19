@@ -114,6 +114,4 @@ left_panel, right_panel = st.columns([0.82, 1.7], gap="large")
 
 with left_panel:
     st.markdown(
-        '<div class="brand">NOFACE</div>'
-        '<div class="subtitle">SAY WITHOUT BEING SEEN.</div>'
-        '<div style
+        '<div class="brand">
