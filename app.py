@@ -64,41 +64,49 @@ st.markdown(
     <style>
     #MainMenu, footer, header { visibility: hidden; }
 
-    .stApp { background: #090a0c; color: #f3f3f1; }
-    .block-container { max-width: 1480px; padding: 2.4rem 3rem 2.5rem; }
-    .brand { color: #f7f7f5; font-size: 46px; font-weight: 800; letter-spacing: 10px; line-height: 1.1; }
-    .subtitle { color: #858585; font-size: 10px; letter-spacing: 3px; margin-top: 10px; }
+    .stApp { background: #08090a; color: #f3f3f1; }
+    .block-container { max-width: 1460px; padding: 2rem 2.8rem 2.2rem; }
+    [data-testid="stHorizontalBlock"] { gap: 1.8rem; align-items: stretch; }
+    .brand { color: #f7f7f5; font-size: 45px; font-weight: 800; letter-spacing: 11px; line-height: 1; }
+    .subtitle { color: #85898c; font-size: 9px; letter-spacing: 3.2px; margin-top: 11px; }
     .identity {
-        background: linear-gradient(145deg, #17191c, #101113);
-        border: 1px solid #303236; border-radius: 16px; padding: 22px;
-        color: #f1f1ef; font-size: 15px; margin: 10px 0 18px; min-height: 82px;
+        background: linear-gradient(145deg, #191c1f, #101214);
+        border: 1px solid #34383c; border-radius: 19px; padding: 23px;
+        color: #f1f1ef; font-size: 15px; margin: 10px 0 27px; min-height: 105px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.16);
     }
-    .section-label { color: #858585; font-size: 10px; font-weight: 700; letter-spacing: 2px; margin: 8px 0 10px; }
+    .section-label { color: #85898c; font-size: 9px; font-weight: 750; letter-spacing: 2.5px; margin: 8px 0 11px; }
     .privacy-note {
-        background: #121416; border: 1px solid #292c30; border-radius: 14px;
-        padding: 17px 18px; color: #a8aaad; font-size: 12px; line-height: 1.65; margin: 18px 0;
+        background: linear-gradient(145deg, #191c1f, #111315); border: 1px solid #34383c;
+        border-radius: 17px; padding: 19px 20px; color: #aeb1b2; font-size: 12px;
+        line-height: 1.65; margin: 18px 0; box-shadow: 0 12px 30px rgba(0,0,0,.12);
     }
-    .privacy-note strong { display: block; color: #eeeeec; font-size: 13px; margin-bottom: 5px; }
-    div[data-testid="stForm"] { background: #111315; border: 1px solid #303236; border-radius: 16px; padding: 18px; }
+    .privacy-note strong { display: block; color: #f0f0ed; font-size: 14px; margin-bottom: 5px; }
+    div[data-testid="stForm"] { background: #111416; border: 1px solid #34383c; border-radius: 18px; padding: 17px; box-shadow: 0 14px 38px rgba(0,0,0,.15); }
     div[data-testid="stTextInput"] input {
-        background: #191b1e; color: #f5f5f3; border: 1px solid #383b40;
-        border-radius: 10px; min-height: 50px;
+        background: #1a1d20; color: #f5f5f3; border: 1px solid #41464a;
+        border-radius: 12px; min-height: 54px; font-size: 14px;
     }
+    div[data-testid="stTextInput"] input:focus { border-color: #c4c6c2; box-shadow: 0 0 0 1px #c4c6c2; }
     div[data-testid="stFormSubmitButton"] button {
-        background: #f0f0ee; color: #101112; border: 1px solid #f0f0ee;
-        border-radius: 10px; min-height: 49px; font-weight: 700;
+        background: #f0f0ed; color: #101112; border: 1px solid #f0f0ed;
+        border-radius: 12px; min-height: 52px; font-weight: 750;
+        transition: background .18s ease, transform .18s ease;
     }
-    div[data-testid="stFormSubmitButton"] button:hover { background: #d9d9d6; border-color: #d9d9d6; color: #101112; }
-    div[data-testid="stMarkdown"] h2, div[data-testid="stMarkdown"] h3 { color: #f1f1ef; letter-spacing: -0.5px; }
-    .stAlert { border-radius: 10px; }
+    div[data-testid="stFormSubmitButton"] button:hover { background: #d8d9d5; border-color: #d8d9d5; color: #101112; transform: translateY(-1px); }
+    div[data-testid="stMarkdown"] h2, div[data-testid="stMarkdown"] h3 { color: #f1f1ef; letter-spacing: -.6px; }
+    .stAlert { border-radius: 12px; }
     @media (max-width: 900px) {
-        .block-container { padding: 1.5rem 1.1rem 2rem; }
-        .brand { font-size: 36px; letter-spacing: 7px; }
+        .block-container { padding: 1.4rem 1.2rem 2rem; }
+        [data-testid="stHorizontalBlock"] { gap: 1.2rem; }
+        .brand { font-size: 38px; letter-spacing: 8px; }
     }
     @media (max-width: 600px) {
-        .brand { font-size: 31px; letter-spacing: 6px; }
-        .subtitle { font-size: 9px; letter-spacing: 2px; }
+        .block-container { padding: 1rem .85rem 1.5rem; }
+        .brand { font-size: 33px; letter-spacing: 7px; }
+        .subtitle { font-size: 8px; letter-spacing: 2.4px; }
         div[data-testid="stForm"] { padding: 13px; }
+        .identity { padding: 18px; min-height: 0; }
     }
     </style>
     """,
@@ -112,6 +120,7 @@ st.markdown(
     """
     <div class="brand">NOFACE</div>
     <div class="subtitle">SAY WITHOUT BEING SEEN.</div>
+    <div style="height:1px;background:linear-gradient(90deg,#414548,rgba(65,69,72,0));margin:24px 0 27px;"></div>
     """,
     unsafe_allow_html=True
 )
@@ -126,12 +135,6 @@ with left_panel:
         unsafe_allow_html=True
     )
     st.markdown('<div class="section-label">SEND A MESSAGE</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<div class="privacy-note"><strong>Location &amp; Privacy</strong>'
-        'NOFACE may request your device location for safety. Coordinates are shared '
-        'only if you grant browser permission. You can deny permission and continue using chat.</div>',
-        unsafe_allow_html=True
-    )
 
     # =====================================================
     # 6. SEND MESSAGE
@@ -174,26 +177,22 @@ realtime_html = r"""
             box-sizing: border-box;
         }
 
-        body { margin: 0; padding: 0; background: #090a0c; color: #f2f2f0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+        body { margin: 0; padding: 0; background: #08090a; color: #f2f2f0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
 
         #topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            padding: 8px 4px 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; flex-wrap: wrap; padding: 0 2px 14px;
+            border-bottom: 1px solid #292d30; margin-bottom: 14px;
         }
-
         #connection {
-            color: #35dc9b;
-            font-size: 12px;
+            color: #b8c0bb; font-size: 10px; font-weight: 700;
+            letter-spacing: 1.4px;
         }
-
         #online {
-            color: #35dc9b;
-            font-size: 13px;
-            white-space: nowrap;
+            color: #d8dad7; font-size: 10px; font-weight: 700;
+            letter-spacing: 1px; white-space: nowrap;
+            background: #171a1c; border: 1px solid #34383c;
+            border-radius: 24px; padding: 7px 11px;
         }
 
         #locationNotice {
@@ -211,7 +210,12 @@ realtime_html = r"""
             font-size: 13px;
         }
 
-        #messages { height: 620px; overflow-y: auto; padding: 16px; background: #111315; border: 1px solid #2b2e32; border-radius: 17px; scroll-behavior: smooth; }
+        #messages {
+            height: 620px; overflow-y: auto; padding: 18px;
+            background: linear-gradient(160deg, #121517 0%, #0f1113 100%);
+            border: 1px solid #303539; border-radius: 19px;
+            scroll-behavior: smooth; box-shadow: inset 0 1px 0 rgba(255,255,255,.02);
+        }
 
         #messages::-webkit-scrollbar {
             width: 8px;
@@ -226,11 +230,18 @@ realtime_html = r"""
             border-radius: 10px;
         }
 
-        .message { background: #191b1e; border: 1px solid #303337; border-radius: 13px; padding: 17px 18px; margin-bottom: 11px; overflow-wrap: anywhere; transition: background .18s ease, border-color .18s ease; }
-        .message:hover { background: #1d1f22; border-color: #45494e; }
-        .sender { color: #f0f0ee; font-size: 13px; font-weight: 700; margin-bottom: 7px; }
-        .content { color: #e1e1df; font-size: 15px; line-height: 1.55; white-space: pre-wrap; }
-        .timestamp { color: #85898e; font-size: 10px; margin-top: 10px; }
+        .message {
+            position: relative; background: linear-gradient(145deg,#1b1e21,#17191b);
+            border: 1px solid #34383c; border-radius: 15px;
+            padding: 17px 18px; margin-bottom: 12px; overflow-wrap: anywhere;
+            transition: background .18s ease, border-color .18s ease;
+            animation: messageIn .2s ease both;
+        }
+        .message:hover { background: #202326; border-color: #4a5054; }
+        .sender { color: #f1f1ee; font-size: 13px; font-weight: 750; margin-bottom: 8px; }
+        .content { color: #dedfdd; font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
+        .timestamp { color: #85898c; font-size: 10px; margin-top: 11px; }
+        @keyframes messageIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
         .empty {
             text-align: center;
@@ -505,9 +516,21 @@ realtime_html = (
 )
 
 with right_panel:
-    st.markdown("### Global Chat")
-    st.caption("A quiet space to speak freely.")
+    st.markdown(
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px;">'
+        '<div><div style="font-size:26px;font-weight:750;letter-spacing:-.8px;color:#f1f1ef;">Global Chat</div>'
+        '<div style="font-size:12px;color:#85898c;margin-top:4px;">Chat anonymously with people around the world.</div></div>'
+        '<div style="white-space:nowrap;border:1px solid #34383c;background:#15181a;border-radius:30px;padding:9px 13px;color:#c6c9c6;font-size:11px;">● Live Connection</div>'
+        '</div>',
+        unsafe_allow_html=True
+    )
     components.html(realtime_html, height=760, scrolling=True)
+    st.markdown(
+        '<div class="privacy-note"><strong>Location &amp; Privacy Notice</strong>'
+        'This site may request your device location. Coordinates are shared only if you grant browser permission. '
+        'Your location is not publicly displayed, and you can deny permission and continue using chat.</div>',
+        unsafe_allow_html=True
+    )
 
 # =========================================================
 # 8. FOOTER
