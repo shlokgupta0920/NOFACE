@@ -487,4 +487,23 @@ realtime_html = (
     realtime_html
     .replace("__SUPABASE_URL__", json.dumps(SUPABASE_URL))
     .replace("__SUPABASE_KEY__", json.dumps(SUPABASE_KEY))
-    .replace("__USER_ID__", json
+    .replace("__USER_ID__", json.dumps(anonymous_id))
+    .replace("__SESSION_JOINED_AT__", json.dumps(chat_joined_at))
+)
+
+with right_panel:
+    st.markdown(
+        '<div style="margin:2px 0 14px;">'
+        '<div style="font-size:27px;font-weight:750;letter-spacing:-.9px;color:#f1f1ef;">Global Chat</div>'
+        '<div style="font-size:12px;color:#85898c;margin-top:5px;">Chat anonymously with people around the world.</div>'
+        '</div>',
+        unsafe_allow_html=True
+    )
+    components.html(realtime_html, height=670, scrolling=False)
+
+
+# =========================================================
+# 8. FOOTER
+# =========================================================
+st.caption("Text only · No uploads · New visitors see messages from the time they join")
+# Redeploy trigger: latest NOFACE layout
