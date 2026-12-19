@@ -181,11 +181,26 @@ realtime_html = r"""
         body { margin: 0; padding: 0; background: #08090a; color: #f2f2f0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
 
     
+        #topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            margin: 0 0 14px;
+        }
         #connection {
             color: #b8c0bb; font-size: 10px; font-weight: 700;
             letter-spacing: 1.4px;
+            flex: 1 1 auto;
+            min-width: 0;
         }
         #online {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            flex: 0 0 auto;
             color: #d8dad7; font-size: 10px; font-weight: 700;
             letter-spacing: 1px; white-space: nowrap;
             background: #171a1c; border: 1px solid #34383c;
@@ -267,6 +282,11 @@ realtime_html = r"""
         <div class="empty">Loading NOFACE...</div>
     </div>
 
+    <div id="locationNotice">
+        <strong>Location &amp; Privacy Notice</strong><br>
+        NOFACE may request your device location. Coordinates are shared only if you grant browser permission.
+        You can deny permission and continue using chat.
+    </div>
 
     <script>
         const SUPABASE_URL = __SUPABASE_URL__;
@@ -521,12 +541,7 @@ with right_panel:
         unsafe_allow_html=True
     )
     components.html(realtime_html, height=760, scrolling=True)
-    st.markdown(
-        '<div class="privacy-note"><strong>Location &amp; Privacy Notice</strong>'
-        'NOFACE may request your device location. Coordinates are shared only if you grant browser permission. '
-        'You can deny permission and continue using chat.</div>',
-        unsafe_allow_html=True
-    )
+
 
 # =========================================================
 # 8. FOOTER
