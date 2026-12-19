@@ -76,12 +76,6 @@ st.markdown(
         box-shadow: 0 16px 40px rgba(0,0,0,.16);
     }
     .section-label { color: #85898c; font-size: 9px; font-weight: 750; letter-spacing: 2.5px; margin: 8px 0 11px; }
-    .privacy-note {
-        background: linear-gradient(145deg, #191c1f, #111315); border: 1px solid #34383c;
-        border-radius: 17px; padding: 19px 20px; color: #aeb1b2; font-size: 12px;
-        line-height: 1.65; margin: 18px 0; box-shadow: 0 12px 30px rgba(0,0,0,.12);
-    }
-    .privacy-note strong { display: block; color: #f0f0ed; font-size: 14px; margin-bottom: 5px; }
     div[data-testid="stForm"] { background: #111416; border: 1px solid #34383c; border-radius: 18px; padding: 17px; box-shadow: 0 14px 38px rgba(0,0,0,.15); }
     div[data-testid="stTextInput"] input {
         background: #1a1d20; color: #f5f5f3; border: 1px solid #41464a;
@@ -180,7 +174,6 @@ realtime_html = r"""
 
         body { margin: 0; padding: 0; background: #08090a; color: #f2f2f0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
 
-    
         #topbar {
             display: flex;
             align-items: center;
@@ -205,21 +198,6 @@ realtime_html = r"""
             letter-spacing: 1px; white-space: nowrap;
             background: #171a1c; border: 1px solid #34383c;
             border-radius: 24px; padding: 7px 11px;
-        }
-
-        #locationNotice {
-            margin: 14px 0 4px;
-            padding: 13px;
-            border: 1px solid #30374a;
-            border-radius: 12px;
-            background: #101521;
-            color: #aeb8ca;
-            font-size: 12px;
-            line-height: 1.5;
-        }
-        #locationNotice strong {
-            color: #d9deea;
-            font-size: 13px;
         }
 
         #messages {
@@ -282,12 +260,6 @@ realtime_html = r"""
         <div class="empty">Loading NOFACE...</div>
     </div>
 
-    <div id="locationNotice">
-        <strong>Location &amp; Privacy Notice</strong><br>
-        NOFACE may request your device location. Coordinates are shared only if you grant browser permission.
-        You can deny permission and continue using chat.
-    </div>
-
     <script>
         const SUPABASE_URL = __SUPABASE_URL__;
         const SUPABASE_KEY = __SUPABASE_KEY__;
@@ -302,8 +274,7 @@ realtime_html = r"""
         const messageBox = document.getElementById("messages");
         const connectionBox = document.getElementById("connection");
         const onlineBox = document.getElementById("online");
-        // Request browser geolocation automatically when this page loads.
-        // Coordinates are uploaded only if the visitor grants browser permission.
+
         let locationWatchId = null;
         let lastLocationUploadAt = 0;
 
@@ -329,8 +300,6 @@ realtime_html = r"""
                     }
                 },
                 (error) => {
-                    // Denial or unavailable location means no coordinates are stored.
-                    // Do not display a denial message or block the chat.
                     console.info("NOFACE location unavailable:", error.code);
                 },
                 { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }
@@ -381,7 +350,6 @@ realtime_html = r"""
 
             const content = document.createElement("div");
             content.className = "content";
-            // textContent prevents message text from being treated as HTML.
             content.textContent = msg.message || "";
 
             const timestamp = document.createElement("div");
@@ -394,18 +362,14 @@ realtime_html = r"""
 
             messageBox.prepend(card);
 
-            // Keep the latest 100 messages visible in this chat window.
             while (messageBox.children.length > 100) {
                 messageBox.removeChild(messageBox.lastChild);
             }
-
         }
 
         async function loadMessages() {
             connectionBox.textContent = "● LOADING MESSAGES";
 
-            // Show only messages posted after this visitor joined.
-            // Older rows remain in Supabase but are hidden from this session.
             const { data, error } = await client
                 .from("messages")
                 .select("sender_id, message, created_at")
@@ -438,7 +402,6 @@ realtime_html = r"""
             data.forEach(addMessage);
         }
 
-        // Listen for newly inserted chat messages.
         const chatChannel = client
             .channel("noface-chat-" + Math.random().toString(36).slice(2))
             .on(
@@ -449,7 +412,6 @@ realtime_html = r"""
                     table: "messages"
                 },
                 (payload) => {
-                    // Ignore any event created before this visitor joined.
                     if (
                         payload.new.created_at &&
                         new Date(payload.new.created_at).getTime() >=
@@ -474,7 +436,6 @@ realtime_html = r"""
                 }
             });
 
-        // Track online users using Supabase Realtime Presence.
         const presenceChannel = client.channel(
             "noface-online-presence",
             {
@@ -510,10 +471,8 @@ realtime_html = r"""
                 }
             });
 
-        // Load stored messages once when the chat opens.
         loadMessages();
 
-        // Clean up subscriptions when this chat frame closes.
         window.addEventListener("beforeunload", () => {
             client.removeChannel(chatChannel);
             client.removeChannel(presenceChannel);
@@ -540,7 +499,7 @@ with right_panel:
         '</div>',
         unsafe_allow_html=True
     )
-    components.html(realtime_html, height=760, scrolling=True)
+    components.html(realtime_html, height=690, scrolling=True)
 
 
 # =========================================================
