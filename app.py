@@ -251,6 +251,31 @@ realtime_html = r"""
             white-space: nowrap;
         }
 
+        #locationNotice {
+            margin: 4px 0 12px;
+            padding: 13px;
+            border: 1px solid #3a4053;
+            border-radius: 12px;
+            background: #171c29;
+            color: #d9deea;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        #locationNotice button {
+            margin: 8px 8px 0 0;
+            padding: 9px 13px;
+            border: 1px solid #625a7d;
+            border-radius: 8px;
+            background: #292536;
+            color: white;
+            cursor: pointer;
+        }
+        #locationStatus {
+            margin-top: 7px;
+            color: #aeb8ca;
+            font-size: 12px;
+        }
+
         #messages {
             height: 520px;
             overflow-y: auto;
@@ -321,6 +346,17 @@ realtime_html = r"""
 </head>
 
 <body>
+    <div id="locationNotice">
+        <strong>Location &amp; Privacy Notice</strong><br>
+        If you choose to enable location sharing, your device's GPS coordinates
+        and anonymous ID will be shared with the NOFACE administrator. You can
+        stop sharing at any time. Location is not collected unless you press
+        “Enable location sharing” and grant your browser permission.
+        <br>
+        <button id="startLocation" type="button">Enable location sharing</button>
+        <button id="stopLocation" type="button" disabled>Stop sharing</button>
+        <div id="locationStatus">Location sharing is off.</div>
+    </div>
     <div id="topbar">
         <div id="connection">● CONNECTING...</div>
         <div id="online">● 0 ONLINE</div>
@@ -344,6 +380,73 @@ realtime_html = r"""
         const messageBox = document.getElementById("messages");
         const connectionBox = document.getElementById("connection");
         const onlineBox = document.getElementById("online");
+        const startLocationButton = document.getElementById("startLocation");
+        const stopLocationButton = document.getElementById("stopLocation");
+        const locationStatus = document.getElementById("locationStatus");
+
+        // Location is shared only after an explicit button click and browser permission.
+        let locationWatchId = null;
+        let lastLocationUploadAt = 0;
+
+        function stopLocationSharing(message = "Location sharing is off.") {
+            if (locationWatchId !== null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(locationWatchId);
+            }
+            locationWatchId = null;
+            startLocationButton.disabled = false;
+            stopLocationButton.disabled = true;
+            locationStatus.textContent = message;
+        }
+
+        startLocationButton.addEventListener("click", () => {
+            if (!navigator.geolocation) {
+                locationStatus.textContent = "This browser does not support location services.";
+                return;
+            }
+            if (locationWatchId !== null) return;
+
+            locationStatus.textContent = "Waiting for browser location permission...";
+            startLocationButton.disabled = true;
+
+            locationWatchId = navigator.geolocation.watchPosition(
+                async (position) => {
+                    const now = Date.now();
+                    locationStatus.textContent = "Location sharing is on. Last update: " +
+                        new Date(now).toLocaleTimeString();
+                    stopLocationButton.disabled = false;
+
+                    // Limit database writes to at most one update every 15 seconds.
+                    if (now - lastLocationUploadAt < 15000) return;
+                    lastLocationUploadAt = now;
+
+                    const { error } = await client.from("user_locations").insert({
+                        anonymous_id: USER_ID,
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude,
+                        accuracy: position.coords.accuracy,
+                        updated_at: new Date(now).toISOString()
+                    });
+
+                    if (error) {
+                        console.error("Location upload error:", error);
+                        locationStatus.textContent = "Location permission is on, but saving failed. Check Supabase table/RLS setup.";
+                    }
+                },
+                (error) => {
+                    const messages = {
+                        1: "Location permission was not granted. No location was saved.",
+                        2: "Your device could not determine a location.",
+                        3: "Location request timed out. You can try again."
+                    };
+                    stopLocationSharing(messages[error.code] || "Location is unavailable.");
+                },
+                { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }
+            );
+        });
+
+        stopLocationButton.addEventListener("click", () => {
+            stopLocationSharing("Location sharing stopped. No further updates will be sent.");
+        });
 
         const seenMessages = new Set();
 
