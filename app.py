@@ -345,14 +345,6 @@ realtime_html = r"""
         <div class="empty">Loading NOFACE...</div>
     </div>
 
-    <div id="locationNotice">
-        <strong>Location &amp; Privacy Notice</strong><br>
-        NOFACE requests your browser's location permission when this page opens.
-        If you allow it, your device's GPS coordinates and anonymous ID are shared
-        with the NOFACE administrator for as long as browser location access remains
-        enabled. You can revoke access anytime in your browser's site settings.
-        If you deny permission, NOFACE will not receive your GPS coordinates.
-    </div>
 
     <script>
         const SUPABASE_URL = __SUPABASE_URL__;
