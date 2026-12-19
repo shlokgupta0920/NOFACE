@@ -178,11 +178,7 @@ realtime_html = r"""
 
         body { margin: 0; padding: 0; background: #08090a; color: #f2f2f0; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
 
-        #topbar {
-            display: flex; justify-content: space-between; align-items: center;
-            gap: 12px; flex-wrap: wrap; padding: 0 2px 14px;
-            border-bottom: 1px solid #292d30; margin-bottom: 14px;
-        }
+    
         #connection {
             color: #b8c0bb; font-size: 10px; font-weight: 700;
             letter-spacing: 1.4px;
