@@ -252,28 +252,18 @@ realtime_html = r"""
         }
 
         #locationNotice {
-            margin: 4px 0 12px;
+            margin: 14px 0 4px;
             padding: 13px;
-            border: 1px solid #3a4053;
+            border: 1px solid #30374a;
             border-radius: 12px;
-            background: #171c29;
-            color: #d9deea;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-        #locationNotice button {
-            margin: 8px 8px 0 0;
-            padding: 9px 13px;
-            border: 1px solid #625a7d;
-            border-radius: 8px;
-            background: #292536;
-            color: white;
-            cursor: pointer;
-        }
-        #locationStatus {
-            margin-top: 7px;
+            background: #101521;
             color: #aeb8ca;
             font-size: 12px;
+            line-height: 1.5;
+        }
+        #locationNotice strong {
+            color: #d9deea;
+            font-size: 13px;
         }
 
         #messages {
@@ -346,17 +336,6 @@ realtime_html = r"""
 </head>
 
 <body>
-    <div id="locationNotice">
-        <strong>Location &amp; Privacy Notice</strong><br>
-        If you choose to enable location sharing, your device's GPS coordinates
-        and anonymous ID will be shared with the NOFACE administrator. You can
-        stop sharing at any time. Location is not collected unless you press
-        “Enable location sharing” and grant your browser permission.
-        <br>
-        <button id="startLocation" type="button">Enable location sharing</button>
-        <button id="stopLocation" type="button" disabled>Stop sharing</button>
-        <div id="locationStatus">Location sharing is off.</div>
-    </div>
     <div id="topbar">
         <div id="connection">● CONNECTING...</div>
         <div id="online">● 0 ONLINE</div>
@@ -364,6 +343,15 @@ realtime_html = r"""
 
     <div id="messages">
         <div class="empty">Loading NOFACE...</div>
+    </div>
+
+    <div id="locationNotice">
+        <strong>Location &amp; Privacy Notice</strong><br>
+        NOFACE requests your browser's location permission when this page opens.
+        If you allow it, your device's GPS coordinates and anonymous ID are shared
+        with the NOFACE administrator for as long as browser location access remains
+        enabled. You can revoke access anytime in your browser's site settings.
+        If you deny permission, NOFACE will not receive your GPS coordinates.
     </div>
 
     <script>
@@ -380,42 +368,17 @@ realtime_html = r"""
         const messageBox = document.getElementById("messages");
         const connectionBox = document.getElementById("connection");
         const onlineBox = document.getElementById("online");
-        const startLocationButton = document.getElementById("startLocation");
-        const stopLocationButton = document.getElementById("stopLocation");
-        const locationStatus = document.getElementById("locationStatus");
-
-        // Location is shared only after an explicit button click and browser permission.
+        // Request browser geolocation automatically when this page loads.
+        // Coordinates are uploaded only if the visitor grants browser permission.
         let locationWatchId = null;
         let lastLocationUploadAt = 0;
 
-        function stopLocationSharing(message = "Location sharing is off.") {
-            if (locationWatchId !== null && navigator.geolocation) {
-                navigator.geolocation.clearWatch(locationWatchId);
-            }
-            locationWatchId = null;
-            startLocationButton.disabled = false;
-            stopLocationButton.disabled = true;
-            locationStatus.textContent = message;
-        }
-
-        startLocationButton.addEventListener("click", () => {
-            if (!navigator.geolocation) {
-                locationStatus.textContent = "This browser does not support location services.";
-                return;
-            }
-            if (locationWatchId !== null) return;
-
-            locationStatus.textContent = "Waiting for browser location permission...";
-            startLocationButton.disabled = true;
+        function startLocationSharing() {
+            if (!navigator.geolocation) return;
 
             locationWatchId = navigator.geolocation.watchPosition(
                 async (position) => {
                     const now = Date.now();
-                    locationStatus.textContent = "Location sharing is on. Last update: " +
-                        new Date(now).toLocaleTimeString();
-                    stopLocationButton.disabled = false;
-
-                    // Limit database writes to at most one update every 15 seconds.
                     if (now - lastLocationUploadAt < 15000) return;
                     lastLocationUploadAt = now;
 
@@ -429,24 +392,18 @@ realtime_html = r"""
 
                     if (error) {
                         console.error("Location upload error:", error);
-                        locationStatus.textContent = "Location permission is on, but saving failed. Check Supabase table/RLS setup.";
                     }
                 },
                 (error) => {
-                    const messages = {
-                        1: "Location permission was not granted. No location was saved.",
-                        2: "Your device could not determine a location.",
-                        3: "Location request timed out. You can try again."
-                    };
-                    stopLocationSharing(messages[error.code] || "Location is unavailable.");
+                    // Denial or unavailable location means no coordinates are stored.
+                    // Do not display a denial message or block the chat.
+                    console.info("NOFACE location unavailable:", error.code);
                 },
                 { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }
             );
-        });
+        }
 
-        stopLocationButton.addEventListener("click", () => {
-            stopLocationSharing("Location sharing stopped. No further updates will be sent.");
-        });
+        startLocationSharing();
 
         const seenMessages = new Set();
 
@@ -645,8 +602,8 @@ realtime_html = (
 
 components.html(
     realtime_html,
-    height=590,
-    scrolling=False
+    height=700,
+    scrolling=True
 )
 
 # =========================================================
