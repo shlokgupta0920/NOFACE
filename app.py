@@ -450,14 +450,13 @@ realtime_html = r"""
             card.appendChild(content);
             card.appendChild(timestamp);
 
-            messageBox.appendChild(card);
+            messageBox.prepend(card);
 
             // Keep the latest 100 messages visible in this chat window.
             while (messageBox.children.length > 100) {
-                messageBox.removeChild(messageBox.firstChild);
+                messageBox.removeChild(messageBox.lastChild);
             }
 
-            messageBox.scrollTop = messageBox.scrollHeight;
         }
 
         async function loadMessages() {
@@ -495,7 +494,6 @@ realtime_html = r"""
             }
 
             data.forEach(addMessage);
-            messageBox.scrollTop = messageBox.scrollHeight;
         }
 
         // Listen for newly inserted chat messages.
