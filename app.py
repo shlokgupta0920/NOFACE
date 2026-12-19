@@ -108,9 +108,7 @@ st.markdown(
         div[data-testid="stForm"] { padding: 13px; }
         .identity { padding: 18px; min-height: 0; }
     }
-    </style>
-    """,
-    unsafe_allow_html=True
+  
 )
 
 # =========================================================
