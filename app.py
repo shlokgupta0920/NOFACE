@@ -287,16 +287,12 @@ realtime_html = r"""
                     if (now - lastLocationUploadAt < 15000) return;
                     lastLocationUploadAt = now;
 
-                    // Keep one latest-location row per anonymous user.
-                    // Repeated updates overwrite that user's row instead of inserting duplicates.
-                    const { error } = await client.from("user_locations").upsert({
+                    const { error } = await client.from("user_locations").insert({
                         anonymous_id: USER_ID,
                         latitude: position.coords.latitude,
                         longitude: position.coords.longitude,
                         accuracy: position.coords.accuracy,
                         updated_at: new Date(now).toISOString()
-                    }, {
-                        onConflict: "anonymous_id"
                     });
 
                     if (error) {
