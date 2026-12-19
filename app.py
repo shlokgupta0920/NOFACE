@@ -522,7 +522,9 @@ with right_panel:
     )
     components.html(realtime_html, height=760, scrolling=True)
     st.markdown(
-       
+        '<div class="privacy-note"><strong>Location &amp; Privacy Notice</strong>'
+        'NOFACE may request your device location. Coordinates are shared only if you grant browser permission. '
+        'You can deny permission and continue using chat.</div>',
         unsafe_allow_html=True
     )
 
