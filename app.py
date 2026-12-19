@@ -529,3 +529,4 @@ with right_panel:
 # =========================================================
 st.write("")
 st.caption("Text only · No uploads · New visitors see messages from the time they join")
+# Redeploy trigger: latest NOFACE layout
