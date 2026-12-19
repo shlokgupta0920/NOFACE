@@ -116,22 +116,23 @@ st.markdown(
 # =========================================================
 # 5. HEADER
 # =========================================================
-st.markdown(
-    """
-    <div class="brand">NOFACE</div>
-    <div class="subtitle">SAY WITHOUT BEING SEEN.</div>
-    <div style="height:1px;background:linear-gradient(90deg,#414548,rgba(65,69,72,0));margin:24px 0 27px;"></div>
-    """,
-    unsafe_allow_html=True
-)
-
 left_panel, right_panel = st.columns([0.82, 1.7], gap="large")
 
 with left_panel:
+    st.markdown(
+        '<div class="brand">NOFACE</div>'
+        '<div class="subtitle">SAY WITHOUT BEING SEEN.</div>'
+        '<div style="height:1px;background:linear-gradient(90deg,#414548,rgba(65,69,72,0));margin:24px 0 27px;"></div>',
+        unsafe_allow_html=True
+    )
     st.markdown('<div class="section-label">YOUR IDENTITY</div>', unsafe_allow_html=True)
     st.markdown(
-        f'<div class="identity">{html.escape(anonymous_id)}'
-        f'<br><span style="color:#8b8d90;font-size:12px;">Anonymous · Your identity stays private</span></div>',
+        f'<div class="identity"><div style="display:flex;align-items:center;gap:15px;">'
+        f'<div style="width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#292d30;display:flex;align-items:center;justify-content:center;">'
+        f'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e7e8e5" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c.8-4 3.2-6 7.5-6s6.7 2 7.5 6"/></svg></div>'
+        f'<div><div style="font-size:12px;color:#a5a8aa;margin-bottom:4px;">Your identity</div>'
+        f'<div style="font-weight:750;font-size:17px;">{html.escape(anonymous_id)}</div>'
+        f'<div style="font-size:11px;color:#aeb5b0;margin-top:7px;">● Online</div></div></div></div>',
         unsafe_allow_html=True
     )
     st.markdown('<div class="section-label">SEND A MESSAGE</div>', unsafe_allow_html=True)
@@ -517,10 +518,9 @@ realtime_html = (
 
 with right_panel:
     st.markdown(
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px;">'
-        '<div><div style="font-size:26px;font-weight:750;letter-spacing:-.8px;color:#f1f1ef;">Global Chat</div>'
-        '<div style="font-size:12px;color:#85898c;margin-top:4px;">Chat anonymously with people around the world.</div></div>'
-        '<div style="white-space:nowrap;border:1px solid #34383c;background:#15181a;border-radius:30px;padding:9px 13px;color:#c6c9c6;font-size:11px;">● Live Connection</div>'
+        '<div style="margin:2px 0 14px;">'
+        '<div style="font-size:27px;font-weight:750;letter-spacing:-.9px;color:#f1f1ef;">Global Chat</div>'
+        '<div style="font-size:12px;color:#85898c;margin-top:5px;">Chat anonymously with people around the world.</div>'
         '</div>',
         unsafe_allow_html=True
     )
